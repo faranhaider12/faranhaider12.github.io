@@ -69,10 +69,20 @@ body:after{opacity:.1;background-image:linear-gradient(rgba(255,50,65,.025) 1px,
 @keyframes orbitSpin{0%{transform:translate(-50%,-50%) rotate(-27deg)}50%{transform:translate(-50%,-50%) rotate(27deg)}100%{transform:translate(-50%,-50%) rotate(-27deg)}}
 @media(max-width:850px){.hero-grid{grid-template-columns:1fr}.hero:before{width:75vw;height:75vw;left:65%;top:40%;opacity:.45}.hero:after{width:82vw;height:28vw;left:65%;top:40%}}
 @media(max-width:600px){.hero{padding-top:60px}.hero:before{width:90vw;height:90vw;left:50%;top:42%;opacity:.35}.hero:after{width:95vw;height:30vw;left:50%;top:42%}}
+/* Sticky reference-inspired navigation and prominent contact action */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(7,7,9,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+.site-header .nav{height:76px}
+.logo{font-size:1.55rem}
+.navlinks{gap:clamp(14px,2.2vw,29px)}
+.navlinks a{font-size:.84rem;white-space:nowrap}
+.navlinks .nav-cta{background:#d92c35;border:1px solid #e84a52;color:#fff;padding:10px 17px;border-radius:999px;font-weight:700;box-shadow:0 5px 22px #d92c3525}
+.navlinks .nav-cta:hover{background:#f0444d;color:#fff;transform:translateY(-2px);box-shadow:0 8px 28px #d92c3540}
+.menu{cursor:pointer;color:#fff;border-color:#443238}
+@media(max-width:600px){.site-header .nav{height:68px}.navlinks{top:68px;background:rgba(15,12,15,.97);box-shadow:0 18px 45px #0009}.navlinks .nav-cta{width:100%;text-align:center;justify-content:center}.menu span{font-size:.8rem}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="logo" href="#top">FH<span>.</span></a><button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav class="navlinks" id="nav"><a href="#about">About</a><a href="#focus">Focus</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact" class="nav-cta">Contact ↗</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="nav-cta">LinkedIn ↗</a></nav></div></header>
+<header class="site-header"><div class="wrap nav"><a class="logo" href="#top" aria-label="Faran Haider home">FH<span>.</span></a><button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation">☰ <span>Menu</span></button><nav class="navlinks" id="nav" aria-label="Main navigation"><a href="#top">Home</a><a href="#about">About</a><a href="#focus">Services</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact" class="nav-cta">Contact Me ↗</a></nav></div></header>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid"><div class="hero-copy reveal"><div class="eyebrow">AI ENGINEERING · AUTOMATION · SOFTWARE</div><h1>Building the<br><em>intelligent</em><br>future.</h1><p class="intro">I build, explore and experiment at the intersection of Artificial Intelligence, software and automation—turning ideas into useful digital experiences.</p><div class="buttons"><a class="btn primary" href="#projects">Explore projects ↗</a><a class="btn outline" href="#contact">Let's connect</a></div><div class="stats"><div><b>AI & ML</b><small>Intelligent systems</small></div><div><b>Automation</b><small>Smarter workflows</small></div><div><b>Software</b><small>Digital experiences</small></div></div><div class="scroll-hint">Scroll to explore</div></div><aside class="hero-panel"><div class="panel-label"><span>PROFILE / FH</span><span>BUILDER MODE</span></div><div class="avatar">FH</div><h2>Faran Haider</h2><p>AI Engineer focused on intelligent applications, automation and technology-driven ideas.</p><div class="pills"><span>Artificial Intelligence</span><span>Python</span><span>Automation</span><span>Software</span></div></aside></div></section>
 <div class="ticker"><div class="wrap ticker-row"><strong>BUILDING WITH</strong><span>Artificial Intelligence</span><span>Machine Learning</span><span>Automation</span><span>Web Development</span><span>Product Ideas</span></div></div>

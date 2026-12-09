@@ -79,6 +79,26 @@ body:after{opacity:.1;background-image:linear-gradient(rgba(255,50,65,.025) 1px,
 .navlinks .nav-cta:hover{background:#f0444d;color:#fff;transform:translateY(-2px);box-shadow:0 8px 28px #d92c3540}
 .menu{cursor:pointer;color:#fff;border-color:#443238}
 @media(max-width:600px){.site-header .nav{height:68px}.navlinks{top:68px;background:rgba(15,12,15,.97);box-shadow:0 18px 45px #0009}.navlinks .nav-cta{width:100%;text-align:center;justify-content:center}.menu span{font-size:.8rem}}
+
+/* Contact form */
+.contact-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:18px;align-items:stretch}
+.message-form,.contact-side{background:#101012;border:1px solid #332528;border-radius:20px;padding:clamp(22px,4vw,38px);text-align:left}
+.message-form{display:flex;flex-direction:column;gap:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.message-form label{display:flex;flex-direction:column;gap:8px;color:#e9e5e7;font-size:.82rem;font-weight:600}
+.message-form input,.message-form textarea{width:100%;border:1px solid #393035;border-radius:11px;background:#09090b;color:#f4f2f3;padding:13px 15px;font:400 .9rem "DM Sans",sans-serif;outline:none;transition:border-color .2s,box-shadow .2s;resize:vertical}
+.message-form input:focus,.message-form textarea:focus{border-color:#ff555b;box-shadow:0 0 0 3px #ff454b18}
+.message-form input::placeholder,.message-form textarea::placeholder{color:#777178}
+.email-submit{border:0;cursor:pointer;align-self:flex-start}
+.form-note{font-size:.75rem!important;color:#a3a0a5!important;margin:0!important}
+.form-note a,.email-address{color:#ff777c}
+.contact-side{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.contact-side h3{font:600 1.45rem "Space Grotesk";margin:16px 0 10px}
+.contact-side p{font-size:.88rem;color:#a3a0a5;margin:0 0 22px}
+.email-address{font-size:.9rem;overflow-wrap:anywhere}
+.contact-side .buttons{margin-top:24px}
+@media(max-width:750px){.contact-layout{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -91,7 +111,7 @@ body:after{opacity:.1;background-image:linear-gradient(rgba(255,50,65,.025) 1px,
 <section class="section" id="skills"><div class="wrap"><div class="section-head reveal"><div class="eyebrow">TECHNICAL TOOLKIT</div><h2>Tools & <em>skills.</em></h2><p>A growing toolkit of programming languages, technologies and concepts.</p></div><div class="skills-grid"><article class="skill hoverlift reveal"><h3>⌘ &nbsp; Programming & Web</h3><p>Programming and front-end foundations</p><div class="tags"><span>Python</span><span>C++</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article><article class="skill hoverlift reveal"><h3>✳ &nbsp; AI & Machine Learning</h3><p>AI concepts and modern tools</p><div class="tags"><span>AI Fundamentals</span><span>Generative AI</span><span>Prompt Engineering</span><span>Machine Learning</span><span>AI Agents</span></div></article><article class="skill hoverlift reveal"><h3>⌁ &nbsp; Developer Tools</h3><p>Development and collaboration tools</p><div class="tags"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Google Colab</span></div></article><article class="skill hoverlift reveal"><h3>◇ &nbsp; Product & Business</h3><p>Ideas, research and problem-solving</p><div class="tags"><span>Problem Solving</span><span>Product Thinking</span><span>Research</span><span>Entrepreneurship</span></div></article></div></div></section>
 <section class="section" id="projects"><div class="wrap"><div class="section-head reveal"><div class="eyebrow">SELECTED WORK</div><h2>Ideas in <em>motion.</em></h2><p>Projects, experiments and concepts—growing with each iteration.</p></div><div class="cards"><article class="project hoverlift reveal"><div class="project-top"><span class="project-symbol">✳</span><span class="status">Concept</span></div><h3>AI Assistant</h3><p>A conversational AI concept to help people discover information and complete everyday tasks.</p><div class="tags"><span>Python</span><span>AI</span><span>Conversational UX</span></div><p class="project-note">Concept / exploration</p></article><article class="project hoverlift reveal"><div class="project-top"><span class="project-symbol">⌖</span><span class="status">Proposed</span></div><h3>Smart Bus Tracking</h3><p>A transport solution concept for route discovery and location-aware passenger updates.</p><div class="tags"><span>GPS</span><span>Web</span><span>Product Design</span></div><p class="project-note">Proposal / design exploration</p></article><article class="project hoverlift reveal"><div class="project-top"><span class="project-symbol">▤</span><span class="status">Live</span></div><h3>Personal Portfolio</h3><p>A digital portfolio presenting my work, technical interests and professional direction.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="project-link" href="https://github.com/faranhaider12/faranhaider12.github.io" target="_blank" rel="noopener noreferrer">View repository ↗</a></article></div></div></section>
 <section class="section"><div class="wrap"><div class="section-head reveal"><div class="eyebrow">HOW I WORK</div><h2>Learn. Build. <em>Iterate.</em></h2><p>A practical cycle for turning curiosity and problems into solutions.</p></div><div class="steps"><article class="step hoverlift reveal"><small>01 / DISCOVER</small><h3>Understand</h3><p>Define the challenge, user and desired outcome.</p></article><article class="step hoverlift reveal"><small>02 / PLAN</small><h3>Explore</h3><p>Research options and map out an approach.</p></article><article class="step hoverlift reveal"><small>03 / CREATE</small><h3>Build</h3><p>Prototype, develop and test the solution.</p></article><article class="step hoverlift reveal"><small>04 / REFINE</small><h3>Improve</h3><p>Learn from feedback and iterate continuously.</p></article></div></div></section>
-<section class="section" id="contact"><div class="wrap"><div class="contact-panel reveal"><div class="eyebrow">HAVE AN IDEA?</div><h2>Let's build something <em>great.</em></h2><p>Interested in AI, automation, software or collaboration? Let's connect, share ideas and create something useful.</p><div class="buttons"><a class="btn primary" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="btn outline" href="https://github.com/faranhaider12" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="btn outline" href="https://github.com/faranhaider12/faranhaider12.github.io" target="_blank" rel="noopener noreferrer">Portfolio source ↗</a></div></div></div></section>
+<section class="section" id="contact"><div class="wrap"><div class="section-head reveal"><div class="eyebrow">GET IN TOUCH</div><h2>Send me a <em>message.</em></h2><p>Have a project, question or collaboration idea? Fill in the form and send it directly to my email.</p></div><div class="contact-layout reveal"><form class="message-form" id="message-form"><div class="form-grid"><label>Your name<input name="name" type="text" placeholder="Enter your name" autocomplete="name" required></label><label>Your email<input name="email" type="email" placeholder="Enter your email" autocomplete="email" required></label></div><label>Subject<input name="subject" type="text" placeholder="What is this about?" required></label><label>Your message<textarea name="message" rows="6" placeholder="Write your message here..." required></textarea></label><button class="btn primary email-submit" type="submit">Open in email app ↗</button><p class="form-note">This opens your email app with your message ready to send to <a href="mailto:faranh129@gmail.com">faranh129@gmail.com</a>.</p></form><aside class="contact-side"><div class="eyebrow">LET'S CONNECT</div><h3>Have something in mind?</h3><p>I’d be happy to hear about your ideas, projects and opportunities.</p><a class="email-address" href="mailto:faranh129@gmail.com">✉ &nbsp; faranh129@gmail.com</a><div class="buttons"><a class="btn outline" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="btn outline" href="https://github.com/faranhaider12" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></aside></div></div></section>
 </main><footer><div class="wrap footer"><span>© <span id="year"></span> Faran Haider · Designed to evolve.</span><span><a href="#top">Back to top ↑</a> &nbsp; · &nbsp; <a href="https://github.com/faranhaider12" target="_blank" rel="noopener noreferrer">GitHub ↗</a> &nbsp; · &nbsp; <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></span></div></footer>
 <script>
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));document.getElementById('year').textContent=new Date().getFullYear();
@@ -106,4 +126,18 @@ const progress=document.createElement('div');progress.id='scroll-progress';docum
 if(!reduced){let ticking=false;const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;document.documentElement.style.setProperty('--scroll-progress',max>0?String(scrollY/max):'0');ticking=false};addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateProgress);ticking=true}},{passive:true});updateProgress();
  document.querySelectorAll('.cards .reveal,.skills-grid .reveal,.steps .reveal,.principles .reveal').forEach((el,i)=>el.style.setProperty('--i',i%6));
  if(matchMedia('(pointer:fine)').matches){document.querySelectorAll('.service,.project,.skill,.step,.principle').forEach(card=>{card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='translateY(-5px) perspective(700px) rotateX('+(-y*2.5)+'deg) rotateY('+(x*2.5)+'deg)'});card.addEventListener('mouseleave',()=>card.style.transform='')})}}
+
+const messageForm=document.getElementById('message-form');
+messageForm.addEventListener('submit',event=>{
+ event.preventDefault();
+ if(!messageForm.reportValidity()) return;
+ const data=new FormData(messageForm);
+ const name=String(data.get('name')).trim();
+ const sender=String(data.get('email')).trim();
+ const subject=String(data.get('subject')).trim();
+ const message=String(data.get('message')).trim();
+ const body="Name: "+name+"\\nEmail: "+sender+"\\n\\n"+message;
+ window.location.href="mailto:faranh129@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+});
+
 </script></body></html>

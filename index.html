@@ -153,7 +153,7 @@ header{position:sticky;top:0;z-index:100;background:rgba(8,10,13,.88);backdrop-f
 <script>
 (()=>{
 var M=[
-["AI and Knowledge-Based Systems","Facts, data, rules and inference","Represent facts and IF–THEN rules; a rule engine derives a decision.","Change stock, demand or disable the rule.","Rule-based inventory decision engine","stock,demand=20,30; facts={'low_stock':stock<demand}; rules={'low_stock':'reorder'}; print([v for k,v in rules.items() if facts.get(k)])","Which is knowledge?",["Stock measurement","IF stock < demand THEN reorder","Python variable"],1],
+["AI and Knowledge-Based Systems","Facts, data, rules and inference","Represent facts and IF–THEN rules; a rule engine derives a decision.","Change stock, demand or disable the rule.","Rule-based inventory decision engine","def decide(stock, demand, rule_enabled=True):\n    if stock < 0 or demand < 0: raise ValueError('stock and demand must be non-negative')\n    if not rule_enabled: return 'No decision: rule disabled'\n    return 'Reorder' if stock < demand else 'Do not reorder'\n\nprint(decide(18, 25))","Which is knowledge?",["Stock measurement","IF stock < demand THEN reorder","Python variable"],1],
 ["Reasoning and Knowledge Representation","Facts, propositions, relations and inference","Forward chaining applies rules until no new facts can be derived.","Remove a fact or disable a rule.","Forward-chaining inference engine","facts={'rain','cold'}; rules=[({'rain'},'wet'),({'wet','cold'},'slippery')]","A ∧ B → C fires when…",["Either A or B","Both A and B","C is false"],1],
 ["Uninformed Search","State spaces, BFS, DFS, UCS and path cost","P=(S,A,T,s₀,G,c): states, actions, transitions, start, goals and costs.","Change edge costs; compare steps and accumulated cost.","BFS / DFS / UCS route planner","from collections import deque\n# BFS explores the shallowest paths first","Which minimizes nonnegative path cost?",["DFS","BFS on every weighted graph","UCS"],2],
 ["Informed, Heuristic and Local Search","Heuristics, A*, objective functions and optimization","A* uses f(n)=g(n)+h(n); local search improves a candidate objective.","Change heuristic weight or starting point.","A* and optimization landscape","f(n)=g(n)+h(n)  # A* priority","If h(n)=0, A* becomes…",["Uniform-cost search","DFS","Hill climbing"],0],
@@ -215,7 +215,7 @@ function module(i){
  'When a recommendation must expose confidence, assumptions and operational limits.'
  ];
  var mathExamples=[
- 'Example: stock=18, demand=25. Since 18<25, the rule fires and recommends reorder. If the rule is disabled, no conclusion is derived.',
+ 'Worked example: stock=18 units and demand=25 units. Step 1: compare 18 with 25. Step 2: 18<25 is TRUE. Step 3: fire IF stock<demand THEN reorder. Step 4: derive REORDER. Shortage = 25−18 = 7 units. Interpretation: replenish because demand exceeds stock by 7 units; the rule does not calculate supplier quantity, lead time or uncertainty.',
  'Example: rain and cold are initial facts. R1: rain→wet adds wet; R2: wet∧cold→slippery adds slippery. Fixed point = {rain,cold,wet,slippery}.',
  'Example: route S→A→G has cost 2+8=10; S→B→C→G has cost 1+2+3=6. UCS returns cost 6. S is start, G is goal and c is edge cost.',
  'Example: at node n, g=4 and h=3, so f=7. If h=0, A* priority reduces to UCS. An overestimating h can lose optimality.',
@@ -226,7 +226,7 @@ function module(i){
  'Example: demand=70, stock=30 gives gap=40; capacity=25 caps the proposal at 25. Confidence below threshold sends the proposal for review.'
  ];
  var pseudo=[
- 'IF rule_enabled AND stock < demand THEN recommend reorder',
+ 'IF rule_enabled AND stock ≥ 0 AND demand ≥ 0 AND stock < demand THEN derive REORDER; ELSE IF rule_enabled THEN derive DO_NOT_REORDER; ELSE derive NO_DECISION',
  'REPEAT: for each enabled rule, if premises ⊆ facts, add conclusion UNTIL no fact changes',
  'FRONTIER←[start]; repeatedly remove next node; add unseen neighbors; stop at goal',
  'OPEN←{start}; repeatedly choose minimum g+h; relax neighbors; stop at goal',
@@ -237,7 +237,7 @@ function module(i){
  'Compute demand gap; cap by capacity; compare confidence to threshold; request human review if low'
  ];
  var complexity=[
- 'Rule scan: O(R·F) in this simple repeated scan; space O(F+R).',
+ 'For R rules and F facts, this simple scan is O(R·F) worst-case time and O(F+R) space. With one rule and two numeric facts, evaluation is O(1).',
  'Naive forward chaining: O(R·F·I); I is number of inference rounds; space O(F+R).',
  'BFS/DFS O(V+E); UCS with a binary heap O((V+E) log V); space O(V+E).',
  'A* worst case exponential in solution depth; memory O(number of generated nodes).',
@@ -248,7 +248,7 @@ function module(i){
  'Decision calculation O(1); real forecasting requires validated data and a separate model.'
  ];
  var limit=[
- 'Conflicting rules need explicit priority; facts are only as reliable as their source.',
+ 'A rule system only reasons over encoded facts and rules. Conflicting rules need an explicit priority policy; missing, stale or uncertain facts can mislead. This example ignores lead time, safety stock, supplier constraints and forecast uncertainty, so it is a teaching model.',
  'Cycles require duplicate checks; missing premises prevent rules from firing.',
  'DFS is not shortest-path; UCS needs nonnegative costs; unreachable goals return no path.',
  'A* optimality depends on heuristic properties; hill climbing can stop at local optima.',
@@ -263,8 +263,7 @@ function module(i){
  txt('moduleInfo','<span class="tag">MODULE '+(i+1)+' / 9</span><h2>'+m[0]+'</h2><p class="small">'+m[1]+'</p><div class="module-grid">'+structure.map(function(a,j){return '<article><b>'+String(j+1).padStart(2,'0')+' · '+a[0]+'</b><div>'+a[1]+'</div></article>'}).join('')+'</div><div class="formula" id="moduleFormula">'+formulas[i]+'</div><p class="small" style="margin-top:10px"><b>Worked numerical example:</b> '+mathExamples[i]+'</p><p class="small"><b>Symbol guide:</b> '+['R = rules; F = facts.','A,B = premises; C = conclusion.','S = states; A = actions; T = transition; s₀ = start; G = goals; c = cost.','f = estimated total; g = cost so far; h = heuristic estimate.','MAX = current player; MIN = opponent; U = terminal utility.','x = input; coefficients and patterns are explicitly parsed.','W = weights; x = features; b = bias; σ = sigmoid; η = learning rate; L = loss.','N = documents; df = document frequency; V = vocabulary; a,b = vectors.','P = scenario confidence; U = utility; capacity limits the recommendation.'][i]+'</p>');
  if(window.katex){try{katex.render(latexFormulas[i],E('moduleFormula'),{throwOnError:false,displayMode:true})}catch(e){}}
  E('artifactTitle').textContent=m[4];E('pythonCode').textContent=m[5];var pyNames=['module1_kbs.py','module2_forward_chaining.py','module3_search.py','module4_heuristic_search.py','module5_game_playing.py','module6_classical_ai.py','module7_neural_network.py','module8_nlp.py','module9_decision_support.py'];E('pythonFileLink').href='python/'+pyNames[i];E('question').textContent=m[6];
- txt('answers',m[7].map(function(a,j){return '<label><input type="radio" name="ans" value="'+j+'" style="width:auto"> '+a+'</label>'}).join('')+'<button id="check">Check answer</button>');
- E('quizResult').textContent='';E('check').onclick=function(){var v=document.querySelector('input[name=ans]:checked');E('quizResult').textContent=!v?'Choose an answer.':+v.value===m[8]?'Correct. Explain your reasoning.':'Not correct yet; review and retry.'};
+ if(i===0){var q1=[['What is a fact?',['A stored statement or value','A page color','A random output'],0],['When does the rule fire?',['stock > demand','stock < demand','stock = 0 only'],1],['For stock=18 and demand=25, shortage is…',['5','7','43'],1],['If the rule is disabled…',['It still fires','No conclusion is derived','Stock becomes zero'],1],['A key limitation is…',['Only encoded facts and rules are considered','It always predicts demand','It understands uncertainty automatically'],0]];txt('answers',q1.map(function(q,j){return '<fieldset class="quiz-item"><legend>'+(j+1)+'. '+q[0]+'</legend>'+q[1].map(function(a,k){return '<label><input type="radio" name="q'+j+'" value="'+k+'" style="width:auto"> '+a+'</label>'}).join('')+'<div class="small" id="qfb'+j+'" aria-live="polite"></div></fieldset>'}).join('')+'<button id="check">Check all answers</button>');E('quizResult').textContent='';E('check').onclick=function(){var score=0;q1.forEach(function(q,j){var v=document.querySelector('input[name="q'+j+'"]:checked'),ok=!!v&&+v.value===q[2];if(ok)score++;E('qfb'+j).textContent=!v?'Choose an answer.':ok?'Correct.':'Review the rule and worked example.'});E('quizResult').textContent='Score: '+score+'/5.'}}else{txt('answers',m[7].map(function(a,j){return '<label><input type="radio" name="ans" value="'+j+'" style="width:auto"> '+a+'</label>'}).join('')+'<button id="check">Check answer</button>');E('quizResult').textContent='';E('check').onclick=function(){var v=document.querySelector('input[name="ans"]:checked');E('quizResult').textContent=!v?'Choose an answer.':+v.value===m[8]?'Correct. Explain your reasoning.':'Not correct yet; review and retry.'}}
  artifact(i);experiment(i);
 }
 function experiment(i){

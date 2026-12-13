@@ -169,7 +169,7 @@ function module(i){
  cur=i;var m=M[i];
  txt('moduleList',M.map(function(x,j){return '<button data-i="'+j+'" class="'+(i===j?'active':'')+'">'+(j+1)+'. '+x[0]+'</button>'}).join(''));
  document.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){module(+b.dataset.i)}});
- var latexFormulas=['\\text{IF stock}<\\text{demand}\\Rightarrow\\text{reorder}','A\\land B\\Rightarrow C','P=(S,A,T,s_0,G,c)','f(n)=g(n)+h(n)','\\max_{a\\in A}\\min_{b\\in B}U(a,b)','2x+4=10\\Rightarrow x=3','y=\\sigma(Wx+b),\\quad \\sigma(z)=\\frac{1}{1+e^{-z}}','\\operatorname{TFIDF}(t,d)=tf(t,d)\\cdot idf(t),\\quad \\cos(\\theta)=\\frac{a\\cdot b}{\\|a\\|\\|b\\|}','EU(a)=\\sum_s P(s|a)U(s)'];\n var formulas=[
+ var bs=String.fromCharCode(92);var latexFormulas=[bs+'text{IF stock}<'+bs+'text{demand}'+bs+'Rightarrow'+bs+'text{reorder}','A'+bs+'land B'+bs+'Rightarrow C','P=(S,A,T,s_0,G,c)','f(n)=g(n)+h(n)',bs+'max_{a'+bs+'in A}'+bs+'min_{b'+bs+'in B}U(a,b)','2x+4=10'+bs+'Rightarrow x=3','y='+bs+'sigma(Wx+b),'+bs+'quad '+bs+'sigma(z)='+bs+'frac{1}{1+e^{-z}}',bs+'operatorname{TFIDF}(t,d)=tf(t,d)'+bs+'cdot idf(t),'+bs+'quad '+bs+'cos('+bs+'theta)='+bs+'frac{a'+bs+'cdot b}{'+bs+'|a'+bs+'|'+bs+'|b'+bs+'|}','EU(a)='+bs+'sum_s P(s|a)U(s)'];\n var formulas=[
  'Facts + IF–THEN rules → derived decision',
  'A ∧ B → C; repeatedly fire enabled rules to a fixed point',
  'P=(S,A,T,s₀,G,c); BFS: O(V+E), DFS: O(V+E), UCS: O((V+E) log V)',
